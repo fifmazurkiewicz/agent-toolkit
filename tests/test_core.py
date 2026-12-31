@@ -267,6 +267,15 @@ def test_test_strategy_is_the_shared_source_for_test_risks():
         assert "docs/testing-strategy.md" in (root / "skills" / name / "SKILL.md").read_text()
 
 
+def test_install_sets_neon_as_default_web_stack(tmp_path: Path):
+    init(tmp_path)
+    install(tmp_path)
+    instructions = (tmp_path / "AGENTS.md").read_text()
+    assert "Neon (Postgres + Neon Auth)" in instructions
+    assert "Do not use Supabase for new projects." in instructions
+    assert "database and auth to Supabase" not in instructions
+
+
 def test_standard_carries_shared_defaults():
     standard = (Path(__file__).resolve().parents[1] / "AGENT_STANDARD.md").read_text()
     for text in ("Vercel", "GDPR", "never request it in chat", "44px", "ask the user to review it", "do not change deployment or runtime configuration"):

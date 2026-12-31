@@ -99,6 +99,14 @@ Since v1.7.0, `install` and `update` also build the local Graft index after writ
 
 Since v1.10.0 the standard requires GitHub Actions on pushes to `main` and pull requests, with a Gitleaks secret scan plus lint, format, type, test, and build checks for each stack, and agents check the run after every push instead of leaving `main` failing. `.agent/lock.yaml` stores SHA-256 hashes beside file names, which Gitleaks' `generic-api-key` rule reports as secrets, so `install` adds a marked `[[allowlists]]` block to `.gitleaks.toml` that allowlists only that path. Existing project rules in the file are preserved, except that a legacy `[allowlist]` table is renamed to `[[allowlists]]`, because Gitleaks 8.25+ refuses to load a config mixing both forms; a new file extends Gitleaks' default rules, and `check` reports a missing or changed block. Upgrade to v1.10.0 and run `agent-toolkit update`.
 
+## Default web stack
+
+Since [v1.13.0](CHANGELOG.md), web projects default to Vercel for the frontend,
+Render for the backend, and Neon (Postgres + Neon Auth) for the database and
+authentication. Do not use Supabase for new projects. Run `agent-toolkit update`
+to refresh the managed instructions. Existing projects keep their documented
+stack, and the update does not migrate data or change deployment settings.
+
 ## Sentry error-monitoring policy
 
 Since v1.12.0, new application projects include Sentry error monitoring as a
